@@ -7,7 +7,7 @@ if [ `netstat -tunlp|grep mysql |wc -l` -gt  "0"  ]
         echo "MYSQL is running."
 else
 	echo "MYSQL is stopped."
-	systemctl start mysql
+	systemctl start mysql 2>/dev/null || systemctl start mysqld
 fi
 
 echo "方法2"
@@ -17,7 +17,7 @@ if [ `ss -tunlp|grep mysql |wc -l` -gt  "0"  ]
         echo "MYSQL is running."
 else
         echo "MYSQL is stopped."
-        systemctl start mysql
+        systemctl start mysql 2>/dev/null || systemctl start mysqld
 fi
 
 echo "方法3"
@@ -27,7 +27,7 @@ if [ `lsof -i tcp:3306|wc -l` -gt  "0"  ]
         echo "MYSQL is running."
 else
         echo "MYSQL is stopped."
-        systemctl start mysql
+        systemctl start mysql 2>/dev/null || systemctl start mysqld
 fi
 
 echo "方法4"
@@ -39,5 +39,5 @@ if [ "$?" -eq 0  ]
 	echo "MYSQL is running."
 else
 	echo "MYSQL is stopped."
-	systemctl start mysql
+	systemctl start mysql 2>/dev/null || systemctl start mysqld
 fi
