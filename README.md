@@ -1,5 +1,5 @@
 # myRepositories
-# use for learning，use for sharing
+use for learning，use for sharing
 # Shell & MySQL 自动化巡检练习
 
 ## check_log.sh
