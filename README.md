@@ -8,12 +8,17 @@ use for learning，use for sharing
 用法：
 ```bash
 bash check_log.sh test.log
+```
 
-test_mysql.sh
+## test_mysql.sh
+```bash
 通过 netstat、ss、lsof、Python pymysql 四种方式判断 MySQL 是否运行，未运行则尝试启动。
+```
 
-test_python_mysql.py
+## test_python_mysql.py
+```bash
 使用 pymysql 连接 MySQL 并查询版本号。密码自行替换，运行前请替换或设置环境变量 DB_PASSWORD。
+```
 
 ---
 
