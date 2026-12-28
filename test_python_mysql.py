@@ -1,3 +1,4 @@
+import os
 import pymysql
 
 db = pymysql.connect(
