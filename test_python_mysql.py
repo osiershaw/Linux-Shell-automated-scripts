@@ -4,7 +4,7 @@ db = pymysql.connect(
     host="localhost",
     port=3306,
     user='root',
-    password='YOUR_PASSWORD',
+    password=os.getenv("DB_PASSWORD"),
     db='mysql',
     charset='utf8'
 )
