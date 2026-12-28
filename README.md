@@ -12,30 +12,3 @@
 ├── test_python_mysql.py    # Python 连接 MySQL 校验脚本
 └── README.md
 ```
----
-
-### ⚠️ 复制完 README 后，顺手改这 3 处代码
-
-**1. `test_python_mysql.py` 改成环境变量读密码**（最重要，防泄露）
-
-```python
-import os
-import pymysql
-
-password = os.getenv("DB_PASSWORD", "your_password")
-
-db = pymysql.connect(
-    host="localhost",
-    port=3306,
-    user="root",
-    password=password,
-    db="mysql",
-    charset="utf8"
-)
-
-cursor = db.cursor()
-cursor.execute("select version()")
-data = cursor.fetchone()
-
-print("数据库连接正确，该数据库版本是：%s" % data)
-db.close()
